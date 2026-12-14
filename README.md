@@ -1,23 +1,44 @@
-# News Scraping & Classification (Aravot.am)
+# 🚀 News Scraping & Classification — Aravot.am
 
-This repository demonstrates an end-to-end NLP classification workflow using news headlines scraped from [Aravot.am](https://www.aravot.am/) across two categories (**Politics** and **Sports**). The same classification task is implemented using two different web scraping approaches: **BeautifulSoup** and **Selenium**.
+A Machine Learning & NLP project that scrapes Armenian news headlines from [Aravot.am](https://www.aravot.am/) and classifies them by category.
+The project implements two different web scraping approaches (**BeautifulSoup** and **Selenium**) paired with **TF-IDF** and **XGBoost Classifier** tuned via **GridSearchCV**.
 
-## Project Structure
+## 📌 Project Overview
 
-| File | Scraping Tool | Model & Vectorizer | Split | Test Accuracy |
-| :--- | :--- | :--- | :--- | :--- |
-| `ProjectAboutWeb.ipynb` | `requests` + `BeautifulSoup` | `TfidfVectorizer` + `XGBClassifier` (`GridSearchCV`) | 80/20 | 99% |
-| `ProjectSelenium.ipynb` | `Selenium` (`Chrome WebDriver`) | `TfidfVectorizer` + `XGBClassifier` (`GridSearchCV`) | 70/30 | 90% |
+The goal is to automatically collect news headlines from the **Politics** and **Sports** sections of Aravot.am and build a text classification model to predict each headline's category.
 
-## Workflow
+- **Target variable:** `category` (Politics / Sports)
 
-1. **Data Collection**: Scrapes Armenian news headlines from the Politics and Sports sections of `aravot.am` across multiple pages.
-2. **Preprocessing**: Encodes target labels using `LabelEncoder` and converts text headlines into numerical features with `TfidfVectorizer` (`max_features=300`, `max_df=0.8`).
-3. **Modeling & Tuning**: Trains an `XGBClassifier` inside a scikit-learn `Pipeline` and tunes hyperparameters (`n_estimators`, `max_depth`) using `GridSearchCV`.
-4. **Evaluation**: Evaluates model performance on the test set using `classification_report`.
+## ⚙️ Data Collection & Preprocessing
 
-## Technologies Used
+- **BeautifulSoup (`ProjectAboutWeb.ipynb`):** Scraped headlines across 10 pages per category using `requests` and `BeautifulSoup`.
+- **Selenium (`ProjectSelenium.ipynb`):** Scraped headlines across 4 pages per category using `Selenium` (`Chrome WebDriver`).
+- Encoded target labels using `LabelEncoder`.
+- Transformed text headlines into numerical features using `TfidfVectorizer` (`max_features=300`, `max_df=0.8`).
 
-* **Python**
-* **Web Scraping**: `requests`, `BeautifulSoup4`, `Selenium`
-* **Data & ML**: `pandas`, `numpy`, `scikit-learn`, `xgboost`
+## 🤖 Model Development
+
+**Algorithm:** `Pipeline` (`TfidfVectorizer` + `XGBClassifier`)
+
+Hyperparameter tuning was performed using `GridSearchCV`:
+- 6 hyperparameter combinations (`n_estimators`, `max_depth`).
+- 2-fold cross-validation.
+- 12 total model fits.
+
+## 🛠️ Technologies
+
+Python · Pandas · NumPy · Requests · BeautifulSoup · Selenium · Scikit-learn · XGBoost · Jupyter Notebook
+
+## 📊 Results
+
+Evaluated model performance on the test set using `classification_report`:
+- **`ProjectAboutWeb.ipynb` (80/20 split):** 99% test accuracy
+- **`ProjectSelenium.ipynb` (70/30 split):** 90% test accuracy
+
+## 📁 Project Structure
+
+```text
+news-scraping-ml/
+├── ProjectAboutWeb.ipynb
+├── ProjectSelenium.ipynb
+└── README.md
